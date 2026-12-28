@@ -1,0 +1,179 @@
+{
+  "methodology": {
+    "clock": "Interpret ABB Duration as milliseconds. This is documented for IOF/ROL and assumed for Paint Control's shared format. Replay times are in seconds.",
+    "clock_reference": "https://doi.org/10.1109/CONFLUENCE.2019.8776936",
+    "history": "First CSV row per test per cycle. Warm up on the first half of cycles, then plan each cycle before learning its results.",
+    "metrics": "Evaluate failing cycles, including singletons. TTF is the fraction of suite runtime at first failure completion. Recall counts failures completed by 20% of suite runtime.",
+    "improvement": "Baseline normalized TTF minus strategy normalized TTF. Positive values favor the strategy.",
+    "bootstrap": {
+      "type": "paired moving-block percentile interval over evaluation cycles",
+      "block_cycles": 7,
+      "samples": 2000,
+      "seed": 2027
+    }
+  },
+  "datasets": {
+    "paintcontrol": {
+      "source_url": "https://raw.githubusercontent.com/yourkevin/atcs-data/85bae8b6dd58ef7d49c4c15690ba628a5187d4f7/paintcontrol.csv",
+      "source_sha256": "cdf4c0c2bca580acaf7981f2608258cdf480ca821c88aa2eca6c2333c5c6b11a",
+      "warmup_cycles": 176,
+      "evaluation_cycles": 176,
+      "failing_cycles": 151,
+      "clean_cycles": 25,
+      "singleton_cycles": 10,
+      "strategies": {
+        "recorded": {
+          "mean_normalized_ttf": 0.244814,
+          "median_normalized_ttf": 0.100874,
+          "mean_recall_at_20pct": 0.322895,
+          "win_tie_loss_vs_recorded": {
+            "wins": 0,
+            "ties": 151,
+            "losses": 0
+          },
+          "mean_ttf_improvement_vs_recorded": 0.0,
+          "ttf_improvement_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fastest": {
+          "mean_normalized_ttf": 0.235078,
+          "median_normalized_ttf": 0.043039,
+          "mean_recall_at_20pct": 0.26573,
+          "win_tie_loss_vs_recorded": {
+            "wins": 88,
+            "ties": 5,
+            "losses": 58
+          },
+          "mean_ttf_improvement_vs_recorded": 0.009736,
+          "ttf_improvement_ci95": [
+            -0.054091,
+            0.098873
+          ]
+        },
+        "last": {
+          "mean_normalized_ttf": 0.061278,
+          "median_normalized_ttf": 0.013607,
+          "mean_recall_at_20pct": 0.685059,
+          "win_tie_loss_vs_recorded": {
+            "wins": 126,
+            "ties": 12,
+            "losses": 13
+          },
+          "mean_ttf_improvement_vs_recorded": 0.183536,
+          "ttf_improvement_ci95": [
+            0.12232,
+            0.260283
+          ]
+        },
+        "redfirst": {
+          "mean_normalized_ttf": 0.055721,
+          "median_normalized_ttf": 0.011436,
+          "mean_recall_at_20pct": 0.731682,
+          "win_tie_loss_vs_recorded": {
+            "wins": 129,
+            "ties": 8,
+            "losses": 14
+          },
+          "mean_ttf_improvement_vs_recorded": 0.189093,
+          "ttf_improvement_ci95": [
+            0.1286,
+            0.267614
+          ],
+          "win_tie_loss_vs_last": {
+            "wins": 25,
+            "ties": 73,
+            "losses": 53
+          },
+          "mean_ttf_improvement_vs_last": 0.005557,
+          "ttf_improvement_vs_last_ci95": [
+            0.000559,
+            0.0121
+          ]
+        }
+      }
+    },
+    "iofrol": {
+      "source_url": "https://raw.githubusercontent.com/yourkevin/atcs-data/85bae8b6dd58ef7d49c4c15690ba628a5187d4f7/iofrol.csv",
+      "source_sha256": "4efd94e87d4d3dca26970db5d4a5d7b0db75e5eb0c0cc1cc2807e5ad93a627b4",
+      "warmup_cycles": 160,
+      "evaluation_cycles": 160,
+      "failing_cycles": 133,
+      "clean_cycles": 27,
+      "singleton_cycles": 46,
+      "strategies": {
+        "recorded": {
+          "mean_normalized_ttf": 0.296374,
+          "median_normalized_ttf": 0.074753,
+          "mean_recall_at_20pct": 0.164636,
+          "win_tie_loss_vs_recorded": {
+            "wins": 0,
+            "ties": 133,
+            "losses": 0
+          },
+          "mean_ttf_improvement_vs_recorded": 0.0,
+          "ttf_improvement_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fastest": {
+          "mean_normalized_ttf": 0.259201,
+          "median_normalized_ttf": 0.032917,
+          "mean_recall_at_20pct": 0.243909,
+          "win_tie_loss_vs_recorded": {
+            "wins": 78,
+            "ties": 30,
+            "losses": 25
+          },
+          "mean_ttf_improvement_vs_recorded": 0.037173,
+          "ttf_improvement_ci95": [
+            0.012717,
+            0.061264
+          ]
+        },
+        "last": {
+          "mean_normalized_ttf": 0.233242,
+          "median_normalized_ttf": 0.013843,
+          "mean_recall_at_20pct": 0.322881,
+          "win_tie_loss_vs_recorded": {
+            "wins": 80,
+            "ties": 31,
+            "losses": 22
+          },
+          "mean_ttf_improvement_vs_recorded": 0.063132,
+          "ttf_improvement_ci95": [
+            0.030107,
+            0.102503
+          ]
+        },
+        "redfirst": {
+          "mean_normalized_ttf": 0.225884,
+          "median_normalized_ttf": 0.012089,
+          "mean_recall_at_20pct": 0.408209,
+          "win_tie_loss_vs_recorded": {
+            "wins": 90,
+            "ties": 32,
+            "losses": 11
+          },
+          "mean_ttf_improvement_vs_recorded": 0.07049,
+          "ttf_improvement_ci95": [
+            0.034505,
+            0.109729
+          ],
+          "win_tie_loss_vs_last": {
+            "wins": 42,
+            "ties": 69,
+            "losses": 22
+          },
+          "mean_ttf_improvement_vs_last": 0.007358,
+          "ttf_improvement_vs_last_ci95": [
+            -0.002337,
+            0.013106
+          ]
+        }
+      }
+    }
+  }
+}

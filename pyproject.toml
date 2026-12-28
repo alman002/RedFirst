@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redfirst"
+version = "0.1.0"
+description = "An online learning plugin for pytest that orders tests by estimated failure risk per second."
+authors = [{name = "alman002"}]
+requires-python = ">=3.10"
+dependencies = ["pytest>=8,<10"]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["pytest", "continuous-integration", "test-prioritization", "online-learning"]
+classifiers = [
+    "Framework :: Pytest",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Source = "https://github.com/alman002/RedFirst"
+Demo = "https://alman002.github.io/RedFirst/"
+
+[project.entry-points.pytest11]
+redfirst = "redfirst.plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redfirst"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/redfirst", "tests/test_model.py", "tests/test_plugin.py", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
