@@ -1,20 +1,39 @@
 // Compact replay rows: node ID, actual seconds, failure, risk, estimated seconds,
 // previous runs, previous failures, last failure flag, priority.
 export function fromReport(report) {
-  const fail = () => { throw new Error("Choose a complete RedFirst v1 JSON report."); };
-  const finite = n => Number.isFinite(n) && n >= 0 && n <= 1e12;
-  const count = n => Number.isSafeInteger(n) && n >= 0;
-  if (report?.version !== 1 || !["observe", "reorder"].includes(report.mode) ||
-      !Array.isArray(report.predictions)) fail();
+  const fail = () => {
+    throw new Error("Choose a complete RedFirst v1 JSON report.");
+  };
+  const finite = (n) => Number.isFinite(n) && n >= 0 && n <= 1e12;
+  const count = (n) => Number.isSafeInteger(n) && n >= 0;
+  if (
+    report?.version !== 1 ||
+    !["observe", "reorder"].includes(report.mode) ||
+    !Array.isArray(report.predictions)
+  )
+    fail();
   const positions = new Set();
   const tests = [];
   const outcomes = ["passed", "failed", "xpassed", "xfailed", "skipped", "incomplete", "not_run"];
   for (const p of report.predictions) {
-    if (!p || typeof p.name !== "string" || !p.name || !count(p.position) ||
-        positions.has(p.position) || p.position >= report.predictions.length ||
-        !finite(p.risk) || p.risk > 1 || !finite(p.seconds) || !finite(p.score) ||
-        !count(p.runs) || !count(p.failures) || p.failures > p.runs ||
-        typeof p.last_failed !== "boolean" || !outcomes.includes(p.actual?.outcome)) fail();
+    if (
+      !p ||
+      typeof p.name !== "string" ||
+      !p.name ||
+      !count(p.position) ||
+      positions.has(p.position) ||
+      p.position >= report.predictions.length ||
+      !finite(p.risk) ||
+      p.risk > 1 ||
+      !finite(p.seconds) ||
+      !finite(p.score) ||
+      !count(p.runs) ||
+      !count(p.failures) ||
+      p.failures > p.runs ||
+      typeof p.last_failed !== "boolean" ||
+      !outcomes.includes(p.actual?.outcome)
+    )
+      fail();
     positions.add(p.position);
     if (!["passed", "failed"].includes(p.actual.outcome)) continue;
     if (!finite(p.actual.seconds)) fail();
@@ -27,9 +46,16 @@ export function fromReport(report) {
   return {
     cycle: "Local",
     omitted: positions.size - tests.length,
-    tests: tests.map(p => [
-      p.name, p.actual.seconds, Number(p.actual.outcome === "failed"), p.risk,
-      p.seconds, p.runs, p.failures, Number(p.last_failed), p.score,
+    tests: tests.map((p) => [
+      p.name,
+      p.actual.seconds,
+      Number(p.actual.outcome === "failed"),
+      p.risk,
+      p.seconds,
+      p.runs,
+      p.failures,
+      Number(p.last_failed),
+      p.score,
     ]),
     orders: {
       fastest: [...indexes].sort(byTime),
@@ -60,7 +86,9 @@ export function detected(run, fraction) {
 }
 
 export function summarize(cycles, strategy) {
-  let time = 0, recall = 0, count = 0;
+  let time = 0,
+    recall = 0,
+    count = 0;
   for (const cycle of cycles) {
     const run = series(cycle, strategy);
     if (run.failures.length && run.total) {
